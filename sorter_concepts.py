@@ -12,12 +12,21 @@ list_filenames = [
     "Для-странствия_цель",
     "Для-странствия_источник"
 ]
+gen_database_target = []
+gen_database_source = []
 for filename in list_filenames:
     print(filename)
     result_list = []
     with open(filename + ".txt", "r", encoding="utf-8") as file:
         database = [x.strip("\n") for x in file.readlines()]
         unique_concepts = set(database)
+
+    for concept in database:
+        if filename[filename.index("_") + 1] == "ц":
+            gen_database_target.append(concept)
+        elif filename[filename.index("_") + 1] == "и":
+            gen_database_source.append(concept)
+
     for concept in unique_concepts:
         result_list.append([concept, database.count(concept)])
     sorted_result_list = sorted(result_list, reverse=True, key=lambda pair: pair[-1])
